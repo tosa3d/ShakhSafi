@@ -1,0 +1,11 @@
+{
+  "name": "sheikh-al-safi",
+  "version": "1.0.0",
+  "description": "وب‌سایت و پنل مدیریت شیرینی‌سرای شیخ الصفی — بدون هیچ وابستگی",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=16" },
+  "private": true
+}

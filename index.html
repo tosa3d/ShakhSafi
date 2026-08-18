@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شیخ الصفی — باقلوا و حلوای دست‌ساز</title>
+<link rel="icon" type="image/svg+xml" href="logo-sheikhalsafi.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#594a42;
+  --brown-mid:#9c7f66;
+  --sand:#d8c1a0;
+  --ivory:#f0e7d8;
+  --gold:#ccad62;
+  --ink:#594a42;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',system-ui,sans-serif;
+  background:#e0cfb4;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;            /* clip به‌جای hidden تا position:sticky نشکند */
+}
+.page{padding:16px}
+
+/* ================= HERO ================= */
+.hero{
+  position:relative;
+  height:calc(100vh - 32px);
+  min-height:620px;
+  border-radius:22px;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 92% at 50% 112%,
+      #fbf1e0 0%, #efdcc2 18%, #d8bd98 34%,
+      #b1926f 55%, #8a6c53 74%, #63493a 92%, #4a352a 100%);
+  display:flex;flex-direction:column;
+}
+/* soft vignette + glow, like the reference render */
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(58% 46% at 50% 88%, rgba(243,232,215,.42), transparent 68%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(110% 80% at 50% 60%, transparent 45%, rgba(60,46,37,.35) 100%);
+}
+
+/* ---- nav ---- */
+nav{
+  position:relative;z-index:8;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 30px;
+}
+.brand{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:300;
+  letter-spacing:.22em;color:rgba(248,241,229,.8)}
+.brand .mark{
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.35);
+  display:grid;place-items:center;font-size:9px;color:#fff;
+}
+.menu{display:flex;gap:26px;font-size:11.5px;font-weight:300;color:rgba(248,241,229,.82)}
+.menu a{color:inherit;text-decoration:none;position:relative;transition:.25s}
+.menu a::after{content:"";position:absolute;inset-inline:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transition:.3s}
+.menu a:hover{color:#fff}.menu a:hover::after{transform:scaleX(1)}
+.nav-icons{display:flex;gap:8px}
+.nav-icons span{
+  width:24px;height:24px;border-radius:50%;font-size:10px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.28);
+  display:grid;place-items:center;color:#fbf7ef;cursor:pointer;transition:.25s;
+}
+.nav-icons span:hover{background:rgba(255,255,255,.4)}
+
+/* ---- giant display headline ---- */
+.headline{
+  position:absolute;top:12.5%;inset-inline:0;z-index:2;
+  text-align:center;pointer-events:none;
+}
+.headline h1{
+  font-family:'Bodoni Moda',serif;
+  font-weight:400;
+  font-size:min(11.6vw,190px);
+  line-height:.86;
+  letter-spacing:.035em;
+  white-space:nowrap;
+  color:#f8efe0;
+  opacity:.82;
+  text-shadow:0 6px 40px rgba(60,46,37,.25);
+  transition:opacity .4s ease;
+}
+.headline .fa{
+  display:block;margin-top:14px;
+  font-family:'Vazirmatn',sans-serif;font-weight:200;
+  font-size:clamp(13px,1.5vw,20px);letter-spacing:.34em;
+  color:rgba(244,235,221,.62);
+  transition:opacity .4s ease;
+}
+
+/* ---- stage ---- */
+.stage{
+  position:relative;z-index:5;flex:1;
+  display:grid;grid-template-columns:1fr minmax(300px,44vw) 1fr;
+  align-items:center;column-gap:24px;padding:0 46px 120px;
+}
+.blurb{max-width:200px;justify-self:start}
+.blurb .icon{width:38px;height:44px;opacity:.62;margin-bottom:12px}
+.blurb p{font-size:10.5px;font-weight:300;line-height:2.2;color:rgba(248,241,229,.78)}
+.blurb a{
+  display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  font-size:10.5px;font-weight:300;color:rgba(251,245,236,.95);text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px;transition:.25s;
+}
+.blurb a:hover{border-color:#fff}
+
+.product{position:relative;height:100%}
+.product .shot{
+  position:absolute;bottom:56px;left:50%;width:auto;height:auto;
+  max-width:min(38vw,520px);max-height:40vh;object-fit:contain;
+  opacity:0;transform:translateX(-50%) scale(.92) translateY(16px);
+  transform-origin:bottom center;
+  transition:opacity .8s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1);
+  filter:drop-shadow(0 26px 22px rgba(45,30,20,.45)) drop-shadow(0 60px 46px rgba(45,30,20,.28));
+}
+.product .shot.on{opacity:1;transform:translateX(-50%)}
+
+/* ---- right feature rail ---- */
+.rail{justify-self:end;display:flex;flex-direction:column;gap:20px;width:186px}
+.feat{display:flex;gap:11px;align-items:center;opacity:.92;transition:.3s;cursor:default}
+.feat:hover{opacity:1;transform:translateX(-4px)}
+.feat .thumb{
+  width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;
+  background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);
+  display:grid;place-items:center;
+}
+.feat .thumb svg{width:26px;height:26px}
+.feat h4{font-size:11px;font-weight:400;color:rgba(249,242,232,.95)}
+.feat span{font-size:9.5px;font-weight:300;color:rgba(248,241,229,.6)}
+.promo{
+  margin-top:6px;border-radius:16px;padding:12px;
+  background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);
+}
+.promo .pic{
+  height:58px;border-radius:10px;margin-bottom:10px;overflow:hidden;
+  background:linear-gradient(160deg,#e8bfa0,#c98a5e);display:grid;place-items:center;
+}
+.promo .pic svg{width:76%;height:100%}
+.promo b{display:block;font-size:11px;font-weight:400;color:#f9f3e8}
+.promo em{display:block;font-style:normal;font-size:9.5px;font-weight:300;color:rgba(248,241,229,.62);margin:3px 0 8px;line-height:1.8}
+.promo a{font-size:9.5px;color:#f7f0e3;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+
+/* ---- controls ---- */
+.controls{
+  position:absolute;bottom:38px;inset-inline:0;z-index:7;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+}
+.switcher{display:flex;gap:9px}
+.switcher button{
+  width:52px;height:52px;border-radius:13px;cursor:pointer;padding:0;overflow:hidden;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.2);backdrop-filter:blur(12px);
+  display:grid;place-items:center;transition:.3s;
+}
+.switcher button:hover{transform:translateY(-3px);background:rgba(255,255,255,.32)}
+.switcher button.active{background:rgba(255,255,255,.55);box-shadow:0 10px 24px rgba(70,54,44,.28)}
+.switcher button svg{width:74%;height:74%}
+.switcher button img{width:100%;height:100%;object-fit:cover}
+.cta{
+  border:none;cursor:pointer;font-family:inherit;
+  padding:12px 30px;border-radius:999px;font-size:11.5px;font-weight:400;letter-spacing:.02em;
+  background:linear-gradient(180deg,#f7efdc,#e2c684);color:#43372f;
+  box-shadow:0 14px 30px rgba(60,46,37,.3);transition:.3s;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(60,46,37,.36)}
+
+/* ---- petals ---- */
+.petal{position:absolute;z-index:6;pointer-events:none;animation:float 10s ease-in-out infinite}
+.petal.blur{filter:blur(3px);opacity:.75;z-index:3}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(18deg)}}
+.crumbs{position:absolute;z-index:6;inset-inline:0;bottom:16%;pointer-events:none}
+
+/* ================= SECTIONS ================= */
+section{padding:110px 46px}
+.eyebrow{font-size:10px;letter-spacing:.3em;color:#a8873f;font-weight:400;margin-bottom:14px}
+.title{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(34px,5.6vw,72px);
+  letter-spacing:.03em;color:#43372f;line-height:1.05}
+.title .fa{display:block;font-family:'Vazirmatn';font-weight:200;font-size:.38em;letter-spacing:.2em;margin-top:14px;color:#806651}
+.lead{font-weight:300;font-size:12.5px;line-height:2.3;color:#6f6058;max-width:520px;margin-top:18px}
+
+.collection{background:linear-gradient(180deg,#faf4ea,#f1e7d7)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:54px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(226px,1fr));gap:20px}
+.card{
+  border-radius:20px;padding:24px 20px;text-align:center;
+  background:linear-gradient(170deg,rgba(255,255,255,.6),rgba(255,255,255,.24));
+  border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(8px);
+  opacity:0;transform:translateY(24px);transition:.5s cubic-bezier(.22,1,.36,1);
+}
+.card.in{opacity:1;transform:none}
+.card:hover{transform:translateY(-7px);box-shadow:0 24px 44px rgba(70,54,44,.16)}
+.card .art{height:112px;display:grid;place-items:center;margin-bottom:14px}
+.card .art svg{width:112px;height:112px;filter:drop-shadow(0 12px 16px rgba(70,54,44,.22))}
+.card h3{font-size:14px;font-weight:400;color:#43372f}
+.card p{font-size:11px;font-weight:300;color:#7d6d63;margin-top:7px;line-height:1.95}
+.price{margin-top:14px;font-size:12.5px;font-weight:400;color:#a8873f}
+.price span{font-size:9.5px;font-weight:300;opacity:.75}
+.buy{
+  display:block;margin-top:13px;width:100%;padding:9px;border-radius:999px;cursor:pointer;
+  font-family:inherit;text-decoration:none;text-align:center;
+  border:1px solid #cdb894;background:transparent;color:#594a42;font-size:11px;transition:.3s;
+}
+.buy:hover{background:#594a42;color:#f7efdc;border-color:#594a42}
+
+.story{position:relative;overflow:hidden;background:#f1e7d7;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.story>div,.story>.art{position:relative;z-index:1}
+.story .art{
+  position:relative;border-radius:22px;overflow:hidden;min-height:400px;aspect-ratio:16/11;
+  background:#3a2f28;box-shadow:0 26px 50px rgba(55,42,34,.25);
+}
+.story .art video{width:100%;height:100%;object-fit:cover;display:block}
+.story .art::after{            /* هم‌رنگ کردن ویدیو با تم قهوه‌ای */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(74,53,42,.18),rgba(74,53,42,.05) 45%,rgba(74,53,42,.42));
+  mix-blend-mode:multiply;
+}
+.story .art .tag{
+  position:absolute;z-index:2;inset-inline-start:16px;bottom:16px;
+  display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:rgba(58,47,40,.55);backdrop-filter:blur(8px);
+  color:#f7efdc;font-size:10.5px;font-weight:300;letter-spacing:.06em;
+}
+.story .art .tag i{width:6px;height:6px;border-radius:50%;background:#ccad62;display:block}
+.steps{display:flex;flex-direction:column;gap:24px;margin-top:34px}
+.step{display:flex;gap:15px;align-items:flex-start}
+.step b{flex:none;width:32px;height:32px;border-radius:50%;background:#594a42;color:#f7efdc;
+  display:grid;place-items:center;font-size:12px;font-weight:400}
+.step h4{font-size:13px;font-weight:400;color:#43372f}
+.step p{font-size:11.5px;font-weight:300;color:#7d6d63;margin-top:5px;line-height:2}
+
+.order{
+  margin:16px;border-radius:22px;padding:100px 30px;text-align:center;
+  background:radial-gradient(110% 130% at 50% 0%,#806651,#372c26);
+}
+.order .title{color:#f6eddf}
+.order .eyebrow{color:rgba(240,229,212,.65)}
+.order .lead{color:rgba(244,235,221,.72);margin:18px auto 0}
+.order-form{display:flex;gap:10px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.order-form input{
+  font-family:inherit;font-size:12px;padding:13px 20px;border-radius:999px;min-width:250px;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;outline:none;
+}
+.order-form input::placeholder{color:rgba(246,238,225,.55)}
+.order-form input:focus{border-color:rgba(255,255,255,.65)}
+
+footer{padding:56px 46px 36px;background:#f3ebdd;color:#6f6058;font-size:11.5px;font-weight:300}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:30px;margin-bottom:32px}
+footer h5{font-size:12px;font-weight:400;color:#43372f;margin-bottom:12px;letter-spacing:.06em}
+footer a{color:#6f6058;text-decoration:none;display:block;margin-bottom:8px}
+footer a:hover{color:#594a42}
+.copy{border-top:1px solid rgba(89,74,66,.18);padding-top:18px;text-align:center;font-size:10.5px;opacity:.8}
+
+/* ================= SCROLL-SCRUB FILM ================= */
+.film-track{position:relative;height:360vh;background:#000;padding:0;margin:0}
+.film-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+#scrubVideo{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.04);
+}
+/* blend the black film into the mauve palette */
+.film-veil{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(60% 55% at 50% 50%, rgba(216,193,160,.12), transparent 70%),
+    radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(50,38,30,.55) 100%),
+    linear-gradient(180deg, #b1926f 0%, rgba(130,105,82,.35) 12%, transparent 26%, transparent 74%, rgba(170,145,115,.35) 90%, #faf4ea 100%);
+}
+.film-copy{
+  position:relative;z-index:3;text-align:center;color:#fff;
+  padding:0 24px;max-width:760px;
+}
+.film-copy .eyebrow{color:rgba(240,229,212,.6)}
+.film-copy h2{
+  font-family:'Bodoni Moda',serif;font-weight:400;letter-spacing:.05em;
+  font-size:clamp(34px,6.4vw,86px);line-height:1;color:#f7f0e3;
+  text-shadow:0 10px 50px rgba(0,0,0,.55);
+}
+.film-copy .fa{
+  display:block;margin-top:16px;font-family:'Vazirmatn';font-weight:200;
+  font-size:clamp(13px,1.7vw,19px);letter-spacing:.16em;color:rgba(248,241,229,.78);
+  min-height:2.4em;transition:opacity .35s ease;
+}
+.film-bar{
+  position:absolute;bottom:46px;inset-inline:0;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.film-bar .rail-line{width:170px;height:2px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+.film-bar .rail-line span{display:block;height:100%;width:0;background:#ccad62;transition:width .1s linear}
+.film-bar small{font-size:9.5px;letter-spacing:.28em;color:rgba(248,241,229,.5)}
+
+/* ================= REVEAL / MOTION UTILITIES ================= */
+[data-rv]{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+[data-rv="right"]{transform:translateX(46px)}
+[data-rv="left"]{transform:translateX(-46px)}
+[data-rv="zoom"]{transform:scale(.94)}
+[data-rv].seen{opacity:1;transform:none}
+
+/* گرد شدن لبهٔ بالای سکشن‌ها، مثل قوس سفید نمونه */
+.curve-top{position:relative}
+.curve-top::before{
+  content:"";position:absolute;top:-1px;inset-inline:0;height:70px;
+  background:inherit;border-radius:0 0 50% 50%/0 0 100% 100%;
+  transform:translateY(-46px);
+}
+
+/* ---------- sticky mini header ---------- */
+.mini{
+  position:fixed;top:0;inset-inline:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 30px;background:rgba(89,74,66,.92);backdrop-filter:blur(14px);
+  transform:translateY(-105%);transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+.mini.show{transform:none}
+.mini .brand{color:#f7f0e3}
+.mini .menu{color:rgba(248,241,229,.85)}
+.mini .mini-cta{
+  border:1px solid rgba(255,255,255,.4);background:transparent;color:#f7f0e3;
+  font-family:inherit;font-size:11px;padding:8px 18px;border-radius:999px;cursor:pointer;transition:.3s;
+}
+.mini .mini-cta:hover{background:#f7efdc;color:#594a42;border-color:#f7efdc}
+
+/* ---------- نشان (لوگوی شیخ الصفی) ---------- */
+.crest{display:block}
+.brand-lockup{display:flex;align-items:center;gap:10px}
+.brand-lockup .crest{width:32px;height:32px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.brand-lockup .names{line-height:1.25}
+.brand-lockup .fa-name{font-family:'Lalezar',cursive;font-size:15px;letter-spacing:.01em}
+.brand-lockup .en-name{display:block;font-size:7.5px;letter-spacing:.34em;opacity:.65}
+
+/* نشان بزرگ به‌عنوان واترمارک تزئینی */
+.watermark{
+  position:absolute;pointer-events:none;z-index:0;opacity:.16;
+  filter:saturate(.5) drop-shadow(0 10px 30px rgba(0,0,0,.2));
+}
+.hero .watermark{
+  width:min(46vw,520px);top:50%;left:50%;transform:translate(-50%,-54%);
+  opacity:.13;filter:saturate(.35) brightness(1.4);
+}
+.cats .watermark{width:300px;top:-70px;inset-inline-start:-90px;opacity:.13}
+.story .watermark{width:260px;bottom:-60px;inset-inline-end:-70px;opacity:.15}
+.social-band .watermark{
+  width:340px;top:50%;left:50%;transform:translate(-50%,-50%);
+  opacity:.16;filter:brightness(1.6) saturate(.4);
+}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.crest-spin{animation:spin-slow 90s linear infinite}
+
+/* جداکنندهٔ تزئینی با نشان وسط */
+.divider{display:flex;align-items:center;gap:18px;justify-content:center;padding:0 46px;background:#faf4ea}
+.divider i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#cdb894,transparent);display:block}
+.divider .crest{width:66px;height:66px;opacity:.9}
+
+/* ---------- category rows ---------- */
+.cats{background:#faf4ea;position:relative;overflow:hidden}
+.cats .dots{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.cat{
+  display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:54px;
+  padding:64px 0;position:relative;
+}
+.cat:nth-child(even){direction:ltr}
+.cat:nth-child(even) .cat-txt{direction:rtl;text-align:right}
+.cat-pic{
+  position:relative;border-radius:220px 220px 24px 24px;overflow:hidden;
+  aspect-ratio:4/3.1;box-shadow:0 30px 60px rgba(70,54,44,.22);
+}
+.cat-pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.cat:hover .cat-pic img{transform:scale(1.14)}
+.cat-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(89,74,66,.08),rgba(58,45,36,.35))}
+.cat-txt h3{
+  font-family:'Lalezar',cursive;font-size:clamp(38px,7vw,86px);line-height:1.1;
+  color:#594a42;
+}
+.cat-txt .en{
+  display:block;font-family:'Bodoni Moda',serif;font-size:clamp(13px,1.6vw,18px);
+  letter-spacing:.4em;color:#9c7f66;margin-bottom:10px;
+}
+.cat-txt p{font-size:12.5px;font-weight:300;line-height:2.3;color:#6f6058;max-width:420px;margin-top:14px}
+.cat-txt a{
+  display:inline-block;margin-top:20px;font-size:11.5px;color:#594a42;text-decoration:none;
+  border-bottom:1px solid #cdb894;padding-bottom:4px;transition:.3s;
+}
+.cat-txt a:hover{color:#594a42;border-color:#594a42}
+
+/* ---------- instagram / social band ---------- */
+.social-band{
+  position:relative;overflow:hidden;text-align:center;padding:86px 30px;
+  background:linear-gradient(100deg,#594a42,#806651 55%,#43372f);
+}
+.social-band::before{
+  content:"";position:absolute;inset:0;opacity:.16;
+  background-image:radial-gradient(circle at 20% 30%,#f7efdc 2px,transparent 3px),
+                   radial-gradient(circle at 70% 70%,#f7efdc 2px,transparent 3px);
+  background-size:70px 70px;
+}
+.social-band h3{
+  position:relative;font-family:'Lalezar',cursive;font-size:clamp(24px,4.4vw,52px);
+  color:#f9f3e8;line-height:1.5;
+}
+.social-band .handle{
+  position:relative;display:inline-flex;align-items:center;gap:9px;margin-top:22px;
+  padding:12px 28px;border-radius:999px;background:#f7efdc;color:#594a42;
+  font-size:12.5px;text-decoration:none;transition:.3s;
+}
+.social-band .handle:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(44,34,27,.3)}
+.ticker{
+  position:relative;margin-top:34px;display:flex;gap:30px;justify-content:center;
+  font-family:'Bodoni Moda',serif;font-size:12px;letter-spacing:.34em;color:rgba(246,238,225,.6);
+  flex-wrap:wrap;
+}
+
+/* ---------- footer (چهارستونی مثل نمونه) ---------- */
+footer{padding:70px 46px 40px;background:#f3ebdd;color:#6f6058;font-size:11.5px;font-weight:300}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:38px;align-items:start}
+.foot-brand .logo{
+  font-family:'Lalezar',cursive;font-size:30px;color:#594a42;line-height:1;margin-bottom:6px;
+}
+.foot-brand small{display:block;font-size:10px;letter-spacing:.3em;color:#9c7f66;margin-bottom:14px}
+.foot-brand p{line-height:2.2;max-width:340px}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{
+  width:32px;height:32px;border-radius:50%;border:1px solid #cdb894;display:grid;place-items:center;
+  color:#594a42;font-size:13px;transition:.3s;margin:0;
+}
+.socials a:hover{background:#594a42;color:#f7efdc;border-color:#594a42}
+.foot-form input{
+  width:100%;font-family:inherit;font-size:11.5px;padding:11px 16px;border-radius:10px;
+  border:1px solid #cdb894;background:rgba(255,255,255,.6);color:#594a42;outline:none;margin-bottom:10px;
+}
+.foot-form input:focus{border-color:#594a42}
+.foot-form button{
+  font-family:inherit;font-size:11.5px;padding:10px 26px;border-radius:10px;cursor:pointer;
+  border:none;background:#594a42;color:#f7efdc;transition:.3s;
+}
+.foot-form button:hover{background:#594a42}
+.badges{display:flex;gap:10px;margin-top:18px}
+.badge{
+  width:62px;height:74px;border-radius:8px;background:rgba(255,255,255,.7);border:1px solid #ddd3bb;
+  display:grid;place-items:center;gap:3px;font-size:8px;color:#a8873f;text-align:center;line-height:1.5;
+}
+
+
+/* ================= سبد سفارش و مودال ================= */
+.cart-fab{
+  position:fixed;inset-inline-end:22px;bottom:80px;z-index:70;
+  display:none;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;cursor:pointer;
+  border:none;font-family:inherit;font-size:12px;
+  background:linear-gradient(180deg,#f7efdc,#ccad62);color:#43372f;
+  box-shadow:0 14px 30px rgba(60,46,37,.32);transition:.3s;
+}
+.cart-fab:hover{transform:translateY(-3px)}
+.cart-fab b{background:#594a42;color:#f7efdc;border-radius:999px;font-size:10.5px;padding:2px 8px}
+.modal{
+  position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:20px;
+  background:rgba(45,33,26,.55);backdrop-filter:blur(6px);
+}
+.modal.open{display:grid}
+.modal-box{
+  width:min(560px,100%);max-height:88vh;overflow:auto;background:#fffdf8;
+  border-radius:22px;padding:26px;box-shadow:0 40px 80px rgba(45,33,26,.4);
+}
+.modal-box h3{font-family:'Lalezar',cursive;font-weight:400;font-size:22px;color:#594a42;margin-bottom:4px}
+.modal-box .sub{font-size:11px;color:#9c7f66;margin-bottom:18px;letter-spacing:.06em}
+.cart-line{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #ece2d2}
+.cart-line img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#f2ece0;flex:none}
+.cart-line .nm{flex:1;font-size:12.5px}
+.cart-line .nm small{display:block;color:#9c7f66;font-size:10.5px;margin-top:3px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:26px;height:26px;border-radius:8px;border:1px solid #ddd0b6;background:#fff;cursor:pointer;color:#594a42}
+.qty span{min-width:44px;text-align:center;font-size:12px}
+.cart-line .rm{border:none;background:transparent;color:#b04a3f;cursor:pointer;font-size:15px}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin:16px 0 18px;font-size:14px}
+.cart-total b{font-size:17px;color:#594a42}
+.modal-box label{display:block;font-size:10.5px;color:#9c7f66;margin:0 0 5px}
+.modal-box input,.modal-box select,.modal-box textarea{
+  width:100%;padding:11px 14px;border:1px solid #ddd0b6;border-radius:10px;background:#fff;
+  font-family:inherit;font-size:12.5px;color:#594a42;outline:none;margin-bottom:12px;
+}
+.modal-box input:focus,.modal-box select:focus,.modal-box textarea:focus{border-color:#ccad62}
+.modal-actions{display:flex;gap:10px;margin-top:6px}
+.modal-actions .cta{flex:1}
+.modal-msg{font-size:11.5px;margin-top:10px;min-height:16px;color:#b04a3f}
+.modal-msg.ok{color:#4f8a4f}
+.branch-card{border:1px solid #e3d8c6;border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fffdf8;text-align:right}
+.branch-card b{font-size:13px;color:#594a42}
+.branch-card p{font-size:11.5px;color:#7d6d63;line-height:1.9;margin-top:4px}
+.branch-card a{color:#a8873f;font-size:12px;direction:ltr;display:inline-block}
+
+/* ---------- floating buttons ---------- */
+.float-btn{
+  position:fixed;z-index:70;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;border:none;
+  box-shadow:0 12px 26px rgba(50,38,30,.28);transition:.35s;
+}
+.float-btn:hover{transform:translateY(-3px)}
+.whats{inset-inline-start:22px;bottom:22px;background:#25d366;color:#fff;font-size:20px;text-decoration:none}
+.totop{
+  inset-inline-end:22px;bottom:22px;background:#594a42;color:#f7efdc;font-size:16px;
+  opacity:0;pointer-events:none;
+}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media(max-width:980px){
+  .film-track{height:300vh}
+  .cat{grid-template-columns:1fr;gap:26px;padding:40px 0}
+  .cat:nth-child(even){direction:rtl}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .mini .menu{display:none}
+  .menu,.rail{display:none}
+  .stage{grid-template-columns:1fr;padding:0 24px 150px}
+  .blurb{justify-self:center;text-align:center}
+  .blurb .icon{margin:0 auto 12px}
+  .headline h1{font-size:13vw}
+  .story{grid-template-columns:1fr;gap:36px}
+  section{padding:70px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- هدر چسبان که بعد از هیرو ظاهر می‌شود -->
+<div class="mini" id="mini">
+  <div class="brand brand-lockup">
+    <img class="crest" src="logo-sheikhalsafi.svg" alt="شیخ الصفی">
+    <span class="names"><span class="fa-name">شیخ الصفی</span><span class="en-name">SHEIKH AL-SAFI</span></span>
+  </div>
+  <div class="menu">
+    <a href="#cats">دسته‌ها</a>
+    <a href="#collection">محصولات</a>
+    <a href="#story">دربارهٔ ما</a>
+    <a href="#order">تماس</a>
+  </div>
+  <button class="mini-cta" onclick="document.getElementById('order').scrollIntoView()">تماس برای سفارش</button>
+</div>
+
+<div class="page">
+<header class="hero">
+  <nav>
+    <div class="brand brand-lockup">
+      <img class="crest" src="logo-sheikhalsafi.svg" alt="شیخ الصفی">
+      <span class="names"><span class="fa-name">شیخ الصفی</span><span class="en-name">SHEIKH AL-SAFI</span></span>
+    </div>
+    <div class="menu">
+      <a href="#collection">محصولات</a>
+      <a href="#story">شیوهٔ پخت</a>
+      <a href="#story">دربارهٔ ما</a>
+      <a href="#order">شعبه‌ها</a>
+    </div>
+    <div class="nav-icons"><span title="تماس">✆</span><span title="منو">☰</span></div>
+  </nav>
+
+  <img class="watermark crest crest-spin" src="logo-sheikhalsafi.svg" alt="">
+
+  <div class="headline">
+    <h1 id="hTitle">GOLDEN LAYERS</h1>
+    <span class="fa" id="hSub">باقلوای لایه لایه</span>
+  </div>
+
+  <!-- rose petals -->
+  <svg class="petal" style="top:24%;right:24%;animation-delay:.3s" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2c4.5 4 8 6.5 8 11.5A8 8 0 0 1 4 13.5C4 8.5 7.5 6 12 2z" fill="#ccad62"/></svg>
+  <svg class="petal blur" style="top:38%;left:20%;animation-delay:1.4s" width="30" height="30" viewBox="0 0 24 24"><path d="M12 2c4.5 4 8 6.5 8 11.5A8 8 0 0 1 4 13.5C4 8.5 7.5 6 12 2z" fill="#9c7f66"/></svg>
+  <svg class="petal" style="top:57%;right:31%;animation-delay:2.6s" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2c4.5 4 8 6.5 8 11.5A8 8 0 0 1 4 13.5C4 8.5 7.5 6 12 2z" fill="#d8c1a0"/></svg>
+  <svg class="petal blur" style="top:66%;left:27%;animation-delay:3.6s" width="26" height="26" viewBox="0 0 24 24"><path d="M12 2c4.5 4 8 6.5 8 11.5A8 8 0 0 1 4 13.5C4 8.5 7.5 6 12 2z" fill="#a8873f"/></svg>
+  <svg class="petal" style="top:30%;left:33%;animation-delay:4.4s" width="13" height="13" viewBox="0 0 24 24"><path d="M12 2c4.5 4 8 6.5 8 11.5A8 8 0 0 1 4 13.5C4 8.5 7.5 6 12 2z" fill="#e8dcc4"/></svg>
+
+  <!-- scattered crumbs on the floor -->
+  <svg class="crumbs" viewBox="0 0 1200 90" preserveAspectRatio="none" height="90">
+    <g fill="#c98a5e" opacity=".5">
+      <circle cx="300" cy="60" r="3"/><circle cx="340" cy="72" r="2"/><circle cx="880" cy="58" r="3.4"/>
+      <circle cx="915" cy="70" r="2.2"/><circle cx="255" cy="48" r="2"/><circle cx="945" cy="46" r="1.8"/>
+    </g>
+    <g fill="#7f9e4d" opacity=".5">
+      <circle cx="365" cy="52" r="2.6"/><circle cx="845" cy="66" r="2.4"/><circle cx="800" cy="52" r="2"/>
+    </g>
+  </svg>
+
+  <div class="stage">
+    <div class="blurb">
+      <img class="icon" src="logo-sheikhalsafi.svg" alt="نشان شیخ الصفی" style="width:52px;height:52px;opacity:.95">
+      <p>با دستور اصیل ایرانی و پستهٔ کرمان؛ هر لایه با کره و عسل طبیعی، بدون هیچ افزودنی.</p>
+      <a href="#order">شعبه‌های ما ←</a>
+    </div>
+
+    <div class="product">
+      <img id="p0" class="shot on" src="shot-baklava.webp" alt="باقلوای پسته‌ای">
+      <img id="p1" class="shot"    src="shot-halva.webp"   alt="حلوای زعفرانی">
+      <img id="p2" class="shot"    src="shot-knafeh.webp"  alt="کنافهٔ پنیری">
+    </div>
+
+    <div class="rail">
+      <div class="feat">
+        <div class="thumb"><svg viewBox="0 0 40 40"><path d="M20 7 33 20 20 33 7 20z" fill="#e2ab5d"/><circle cx="20" cy="18" r="2.6" fill="#6f9c3f"/><circle cx="16" cy="23" r="2" fill="#6f9c3f"/></svg></div>
+        <div><h4>جعبهٔ کلاسیک</h4><span>باقلوا لوزی پسته‌ای</span></div>
+      </div>
+      <div class="feat">
+        <div class="thumb"><svg viewBox="0 0 40 40"><path d="M7 27c0-11 6-17 13-17s13 6 13 17c0 4-26 4-26 0z" fill="#7c4a2c"/><circle cx="16" cy="17" r="2.4" fill="#6f9c3f"/><circle cx="24" cy="16" r="2.2" fill="#ccad62"/></svg></div>
+        <div><h4>حلوای زعفرانی</h4><span>گلاب قمصر کاشان</span></div>
+      </div>
+      <div class="promo">
+        <div class="pic"><svg viewBox="0 0 100 60"><path d="M16 34a34 13 0 0 0 68 0v9a34 13 0 0 1-68 0z" fill="#fdf1dc"/><ellipse cx="50" cy="34" rx="34" ry="13" fill="#e58a2c"/><g fill="none" stroke="#b8641f" stroke-width="1" opacity=".5"><ellipse cx="50" cy="34" rx="26" ry="10" stroke-dasharray="5 4"/><ellipse cx="50" cy="34" rx="15" ry="5.6" stroke-dasharray="4 3"/></g><g fill="#6f9c3f"><circle cx="38" cy="31" r="3.4"/><circle cx="58" cy="32" r="3"/></g></svg></div>
+        <b>از ۱۸۰٬۰۰۰ تومان</b>
+        <em>جعبهٔ بزرگ مجلسی<br>ترکیب چهار طعم</em>
+        <a href="#order">سفارش و قیمت ←</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="switcher" id="sw">
+      <button class="active" data-i="0" title="باقلوا"><img src="thumb-baklava.webp" alt="باقلوا"></button>
+      <button data-i="1" title="حلوا"><img src="thumb-halva.webp" alt="حلوا"></button>
+      <button data-i="2" title="کنافه"><img src="thumb-knafeh.webp" alt="کنافه"></button>
+    </div>
+    <button class="cta" onclick="document.getElementById('collection').scrollIntoView()">مشاهدهٔ مجموعه</button>
+  </div>
+</header>
+</div>
+
+<!-- ================= SCROLL-SCRUB FILM ================= -->
+<section class="film-track" id="film">
+  <div class="film-sticky">
+    <video id="scrubVideo" src="baklava-scroll.mp4" poster="baklava-poster.jpg"
+           muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+    <div class="film-veil"></div>
+    <div class="film-copy">
+      <div class="eyebrow">FRESH FROM THE OVEN</div>
+      <h2>FORTY LAYERS</h2>
+      <span class="fa" id="filmLine">با اسکرول، لایه‌ها را ورق بزنید</span>
+    </div>
+    <div class="film-bar">
+      <div class="rail-line"><span id="filmBar"></span></div>
+      <small>SCROLL</small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY ROWS ================= -->
+<section class="cats" id="cats">
+  <img class="watermark crest" src="logo-sheikhalsafi.svg" alt="">
+  <svg class="dots" viewBox="0 0 1200 900" preserveAspectRatio="none">
+    <g fill="#cdb894">
+      <circle cx="120" cy="90" r="4"/><circle cx="180" cy="140" r="3"/><circle cx="1080" cy="220" r="4"/>
+      <circle cx="1020" cy="160" r="3"/><circle cx="90" cy="520" r="3.4"/><circle cx="1140" cy="640" r="4"/>
+      <circle cx="240" cy="800" r="3"/><circle cx="960" cy="840" r="3.6"/>
+    </g>
+  </svg>
+
+  <div class="cat" data-rv>
+    <div class="cat-pic"><img src="p-baklava.jpg" alt="باقلوا"></div>
+    <div class="cat-txt">
+      <span class="en">BAKLAVA</span>
+      <h3>باقلوا</h3>
+      <p>لوزی، رولی و لانه‌زنبوری — چهل لایه خمیرِ نازک، کرهٔ محلی و مغز پستهٔ کرمان، با شربت عسل و گلاب.</p>
+      <a href="#collection">دیدن انواع باقلوا ←</a>
+    </div>
+  </div>
+
+  <div class="cat" data-rv>
+    <div class="cat-pic"><img src="p-halva.jpg" alt="حلوا"></div>
+    <div class="cat-txt">
+      <span class="en">HALVA</span>
+      <h3>حلوا</h3>
+      <p>حلوای زعفرانی، ارده و پسته‌ای؛ آرام و طولانی برشته می‌شود تا عطر زعفران قائنات در آن بنشیند.</p>
+      <a href="#collection">دیدن انواع حلوا ←</a>
+    </div>
+  </div>
+
+  <div class="cat" data-rv>
+    <div class="cat-pic"><img src="p-knafeh.jpg" alt="کنافه"></div>
+    <div class="cat-txt">
+      <span class="en">KNAFEH</span>
+      <h3>کنافه</h3>
+      <p>کنافهٔ رشته‌ای با پنیر تازه و شربت گلاب؛ گرم و کشدار سرو می‌شود و مغز پستهٔ کرمان رویش می‌نشیند.</p>
+      <a href="#collection">دیدن انواع کنافه ←</a>
+    </div>
+  </div>
+
+  <div class="divider" data-rv="zoom" style="padding:10px 0 0">
+    <i></i><img class="crest" src="logo-sheikhalsafi.svg" alt=""><i></i>
+  </div>
+</section>
+
+<!-- ================= COLLECTION ================= -->
+<section class="collection" id="collection">
+  <div class="head-row">
+    <div>
+      <div class="eyebrow">SWEET COLLECTION</div>
+      <h2 class="title">HANDMADE BOXES<span class="fa">هر جعبه، یک مجلس مهمانی</span></h2>
+    </div>
+    <p class="lead">از باقلوای لوزی یزدی تا حلوای زعفرانی و کنافهٔ پنیری؛ همه روزانه تازه پخته می‌شوند و در بسته‌بندی هدیه به دستتان می‌رسند.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="art"><svg viewBox="0 0 100 100"><path d="M50 12 88 50 50 88 12 50z" fill="#e2ab5d"/><path d="M50 20 80 50 50 80 20 50z" fill="#fbe0ad"/><g fill="#6f9c3f"><circle cx="50" cy="44" r="5"/><circle cx="42" cy="52" r="4"/><circle cx="58" cy="53" r="4"/></g></svg></div>
+      <h3>باقلوای لوزی پسته‌ای</h3>
+      <p>چهل لایه خمیر نازک، کرهٔ محلی و پستهٔ خام کرمان</p>
+      <div class="price">۴۸۰٬۰۰۰ <span>تومان / کیلو (قیمت روز)</span></div>
+      <a class="buy" href="#order">سفارش تلفنی</a>
+    </div>
+    <div class="card">
+      <div class="art"><svg viewBox="0 0 100 100"><path d="M14 66c0-26 16-38 36-38s36 12 36 38c0 8-72 8-72 0z" fill="#7c4a2c"/><g fill="#6f9c3f"><circle cx="38" cy="42" r="5"/><circle cx="58" cy="40" r="4.4"/></g><circle cx="48" cy="34" r="3.4" fill="#ccad62"/></svg></div>
+      <h3>حلوای زعفرانی</h3>
+      <p>آرد برشته با زعفران قائنات و گلاب قمصر کاشان</p>
+      <div class="price">۳۲۰٬۰۰۰ <span>تومان / کیلو (قیمت روز)</span></div>
+      <a class="buy" href="#order">سفارش تلفنی</a>
+    </div>
+    <div class="card">
+      <div class="art"><svg viewBox="0 0 100 100"><path d="M12 52a38 15 0 0 0 76 0v14a38 15 0 0 1-76 0z" fill="#fdf1dc"/><ellipse cx="50" cy="52" rx="38" ry="15" fill="#e58a2c"/><g fill="none" stroke="#b8641f" stroke-width="1.1" opacity=".5"><ellipse cx="50" cy="52" rx="30" ry="11.5" stroke-dasharray="6 4"/><ellipse cx="50" cy="52" rx="20" ry="7.6" stroke-dasharray="5 4"/><ellipse cx="50" cy="52" rx="10" ry="3.8" stroke-dasharray="4 3"/></g><g fill="#6f9c3f"><circle cx="36" cy="48" r="4"/><circle cx="56" cy="46" r="3.6"/><circle cx="66" cy="53" r="3.2"/></g></svg></div>
+      <h3>کنافهٔ پنیری</h3>
+      <p>رشتهٔ کادایف، پنیر تازه و شربت گلاب — گرم و کشدار</p>
+      <div class="price">۴۲۰٬۰۰۰ <span>تومان / کیلو (قیمت روز)</span></div>
+      <a class="buy" href="#order">سفارش تلفنی</a>
+    </div>
+    <div class="card">
+      <div class="art"><svg viewBox="0 0 100 100"><rect x="18" y="34" width="64" height="44" rx="8" fill="#9c7f66"/><rect x="18" y="30" width="64" height="12" rx="6" fill="#cdb894"/><path d="M50 30v48" stroke="#f7efdc" stroke-width="4" opacity=".75"/><path d="M50 30c-10-10-22-6-16 2 4 5 12 3 16-2zm0 0c10-10 22-6 16 2-4 5-12 3-16-2z" fill="#f7efdc" opacity=".9"/></svg></div>
+      <h3>جعبهٔ هدیهٔ ترکیبی</h3>
+      <p>چهار طعم منتخب در جعبهٔ مخملی با کارت دست‌نویس</p>
+      <div class="price">۶۹۰٬۰۰۰ <span>تومان / جعبه</span></div>
+      <a class="buy" href="#order">سفارش تلفنی</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section class="story" id="story">
+  <img class="watermark crest" src="logo-sheikhalsafi.svg" alt="">
+  <div>
+    <div class="eyebrow">SINCE 1979</div>
+    <h2 class="title">OLD RECIPE<span class="fa">سه نسل، یک دستور دست‌نخورده</span></h2>
+    <p class="lead">هر روز پیش از طلوع، خمیر را با دست باز می‌کنیم. نه شکر صنعتی، نه اسانس، نه نگهدارنده — فقط کره، عسل، پسته و صبر.</p>
+    <div class="steps">
+      <div class="step"><b>۱</b><div><h4>باز کردن خمیر</h4><p>چهل لایهٔ نازک‌تر از کاغذ که با وردنهٔ چوبی باز می‌شود.</p></div></div>
+      <div class="step"><b>۲</b><div><h4>مغز پسته و هل</h4><p>پستهٔ خام کرمان همان روز آسیاب می‌شود تا عطرش نپرد.</p></div></div>
+      <div class="step"><b>۳</b><div><h4>شربت عسل و گلاب</h4><p>شربت ولرم روی باقلوای داغ؛ رازِ ترد ماندنِ لایه‌ها.</p></div></div>
+    </div>
+  </div>
+  <div class="art" data-rv="zoom">
+    <video src="story-chef.mp4" poster="story-chef-poster.jpg"
+           autoplay muted loop playsinline preload="metadata"></video>
+    <span class="tag"><i></i> کارگاه پخت شیخ الصفی — پستهٔ تازه آسیاب‌شده</span>
+  </div>
+</section>
+
+<!-- ================= ORDER ================= -->
+<section class="order" id="order">
+  <div class="eyebrow">ORDER BY PHONE</div>
+  <h2 class="title">ORDER BY PHONE<span class="fa">سفارش تلفنی و تحویل در شعبه</span></h2>
+  <p class="lead">پرداخت آنلاین نداریم؛ سفارش را در سایت ثبت کنید یا تلفنی تماس بگیرید — تحویل حضوری در شعبه.</p>
+  <div id="branchList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;max-width:900px;margin:30px auto 0;text-align:right"></div>
+  <div style="margin-top:26px"><button class="cta" onclick="document.getElementById('collection').scrollIntoView()">انتخاب محصول و ثبت سفارش</button></div>
+</section>
+
+<!-- ================= INSTAGRAM BAND ================= -->
+<section class="social-band">
+  <img class="watermark crest crest-spin" src="logo-sheikhalsafi.svg" alt="">
+  <h3 data-rv>اینستاگرام شیخ الصفی را دنبال کنید</h3>
+  <a class="handle" href="#" data-rv>◎ sheikhalsafi@</a>
+  <div class="ticker" data-rv>
+    <span>HANDMADE</span><span>·</span><span>DAILY FRESH</span><span>·</span><span>NO PRESERVATIVES</span><span>·</span><span>SINCE 1979</span>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand" data-rv>
+      <img class="crest" src="logo-sheikhalsafi.svg" alt="شیخ الصفی" style="width:86px;height:86px;margin-bottom:12px">
+      <div class="logo">شیخ الصفی</div>
+      <small>SHEIKH AL-SAFI · SWEETS</small>
+      <p>مجموعهٔ شیخ الصفی از سال ۱۳۵۸ با هدف زنده نگه‌داشتن دستور اصیل باقلوا و حلوای ایرانی کار خود را آغاز کرد؛ امروز با سه شعبه و کارگاه پخت روزانه، همان دستور دست‌نخورده را ادامه می‌دهیم.</p>
+      <div class="socials">
+        <a href="#" title="اینستاگرام">◎</a><a href="#" title="تلگرام">✈</a><a href="#" title="واتساپ">✆</a>
+      </div>
+    </div>
+
+    <div data-rv><h5>دسترسی سریع</h5>
+      <a href="#top">صفحهٔ اصلی</a><a href="#collection">محصولات</a><a href="#story">دربارهٔ ما</a><a href="#order">اطلاعات تماس</a>
+    </div>
+
+    <div data-rv><h5>پشتیبانی</h5>
+      <a href="#">آدرس شعب</a><a href="#">سوالات متداول</a><a href="#order">نحوهٔ سفارش</a><a href="#">قوانین و مقررات</a>
+    </div>
+
+    <div data-rv><h5>برای ارتباط بیشتر</h5>
+      <form class="foot-form" onsubmit="event.preventDefault();this.querySelector('input').value='';alert('ممنون! شمارهٔ شما ثبت شد.')">
+        <input type="tel" placeholder="شمارهٔ تماس خود را وارد کنید" required>
+        <button type="submit">ثبت</button>
+      </form>
+      <h5 style="margin-top:22px">نمادهای اعتماد</h5>
+      <div class="badges">
+        <div class="badge"><span style="font-size:16px">✓</span>نماد<br>اعتماد</div>
+        <div class="badge"><span style="font-size:16px">★</span>پروانهٔ<br>کسب</div>
+      </div>
+    </div>
+  </div>
+  <div class="copy">© ۱۴۰۵ شیخ الصفی — همهٔ حقوق محفوظ است.</div>
+</footer>
+
+
+<!-- ================= سبد سفارش ================= -->
+<button class="cart-fab" id="cartFab" onclick="openCart()">سبد سفارش <b id="cartCount">۰</b></button>
+
+<div class="modal" id="cartModal">
+  <div class="modal-box">
+    <h3>ثبت سفارش</h3>
+    <div class="sub">پرداخت آنلاین نداریم؛ بعد از ثبت، برای هماهنگی با شما تماس می‌گیریم.</div>
+    <div id="cartLines"></div>
+    <div class="cart-total"><span>مبلغ تقریبی</span><b><span id="cartTotal">۰</span> تومان</b></div>
+    <form onsubmit="submitOrder(event)">
+      <label>نام و نام خانوادگی</label><input id="oName" required>
+      <label>شمارهٔ تماس</label><input id="oPhone" type="tel" required placeholder="۰۹۱۲۰۰۰۰۰۰۰">
+      <label>تحویل از شعبه</label><select id="oBranch"></select>
+      <label>توضیح (اختیاری)</label><textarea id="oNote" rows="2" placeholder="مثلاً: برای پنجشنبه ساعت ۵ عصر"></textarea>
+      <div class="modal-actions">
+        <button class="cta" type="submit">ثبت سفارش</button>
+        <button class="cta" type="button" style="background:transparent;border:1px solid #ddd0b6;color:#594a42;box-shadow:none" onclick="closeCart()">بستن</button>
+      </div>
+      <div class="modal-msg" id="orderMsg"></div>
+    </form>
+  </div>
+</div>
+
+<a class="float-btn whats" href="#" title="واتساپ">✆</a>
+<button class="float-btn totop" id="toTop" title="بازگشت به بالا">↑</button>
+
+<script>
+const titles=[
+  {en:'GOLDEN LAYERS', fa:'باقلوای لایه لایه'},
+  {en:'SAFFRON SWIRL', fa:'حلوای زعفرانی و گلاب'},
+  {en:'GOLDEN NEST',   fa:'کنافهٔ داغ با پنیر تازه'}
+];
+const hT=document.getElementById('hTitle'), hS=document.getElementById('hSub');
+document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',()=>{
+  const i=+b.dataset.i;
+  document.querySelectorAll('#sw button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('.product .shot').forEach((s,k)=>s.classList.toggle('on',k===i));
+  hT.style.opacity=0;hS.style.opacity=0;
+  setTimeout(()=>{hT.textContent=titles[i].en;hS.textContent=titles[i].fa;hT.style.opacity=.82;hS.style.opacity=1;},300);
+}));
+
+let idx=0;const timer=setInterval(()=>{idx=(idx+1)%3;document.querySelector('#sw button[data-i="'+idx+'"]').click();},6500);
+document.querySelector('.hero').addEventListener('mouseenter',()=>clearInterval(timer));
+
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{
+  if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*90);io.unobserve(e.target);}
+}),{threshold:.2});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+/* ---------- reveal on scroll (fade + rise/slide) ---------- */
+const rv=new IntersectionObserver(es=>es.forEach((e,i)=>{
+  if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('seen'), i*110); rv.unobserve(e.target); }
+}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-rv]').forEach(el=>rv.observe(el));
+
+/* ---------- sticky mini header + back to top ---------- */
+const mini=document.getElementById('mini'), toTop=document.getElementById('toTop'),
+      hero=document.querySelector('.hero');
+let ticking=false;
+function onScroll(){
+  const past=scrollY>hero.offsetHeight*0.9;
+  mini.classList.toggle('show',past);
+  toTop.classList.toggle('show',scrollY>innerHeight);
+  ticking=false;
+}
+addEventListener('scroll',()=>{ if(!ticking){ticking=true;requestAnimationFrame(onScroll);} },{passive:true});
+onScroll();
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+/* ---------- scroll-scrubbed video ---------- */
+(function(){
+  const vid=document.getElementById('scrubVideo');
+  const track=document.getElementById('film');
+  const bar=document.getElementById('filmBar');
+  const line=document.getElementById('filmLine');
+  if(!vid||!track) return;
+
+  const lines=[
+    'با اسکرول، لایه‌ها را ورق بزنید',
+    'چهل لایه خمیر نازک‌تر از کاغذ',
+    'مغز پستهٔ کرمان، تازه آسیاب‌شده',
+    'شربت عسل و گلاب، هنوز داغ'
+  ];
+  let dur=8, current=0, ready=false, lastLine=-1;
+
+  function markReady(){
+    if(vid.readyState>=1 && isFinite(vid.duration) && vid.duration>0){
+      dur=vid.duration; ready=true;
+    }
+  }
+  markReady();                                   // اگر متادیتا از قبل لود شده
+  ['loadedmetadata','loadeddata','canplay','durationchange'].forEach(ev=>
+    vid.addEventListener(ev,()=>{ markReady(); vid.pause(); })
+  );
+  vid.addEventListener('error',()=>{
+    line.textContent='ویدیو پیدا نشد — فایل baklava-scroll.mp4 باید کنار index.html باشد';
+  });
+  // بعضی مرورگرها فقط بعد از یک play() اجازهٔ seek می‌دهند
+  const prime=()=>{ const p=vid.play(); if(p&&p.then) p.then(()=>vid.pause()).catch(()=>{}); };
+  ['touchstart','click','wheel','keydown'].forEach(ev=>
+    window.addEventListener(ev,prime,{once:true,passive:true})
+  );
+  vid.load();
+
+  function progress(){
+    const r=track.getBoundingClientRect();
+    const total=Math.max(1,r.height-window.innerHeight);
+    return Math.min(1,Math.max(0,-r.top/total));
+  }
+  function loop(){
+    const p=progress();
+    const target=p*(dur-0.06);
+    current+=(target-current)*0.16;               // نرم‌کننده؛ اسکرول بالا = ریوایند
+    if(ready && !vid.seeking && Math.abs(current-vid.currentTime)>0.015){
+      try{ vid.currentTime=current; }catch(e){}
+    }
+    bar.style.width=(p*100).toFixed(1)+'%';
+    const li=Math.min(lines.length-1,Math.floor(p*lines.length));
+    if(li!==lastLine){
+      lastLine=li; line.style.opacity=0;
+      setTimeout(()=>{ line.textContent=lines[li]; line.style.opacity=1; },220);
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+
+
+/* ================= اتصال به سرور: محصولات، شعبه‌ها، سبد سفارش ================= */
+(function(){
+  const fa  = n => Number(n||0).toLocaleString('fa-IR');
+  const $   = s => document.querySelector(s);
+  let PRODUCTS = [], BRANCHES = [], CART = {}, LIVE = false;
+
+  const money = p => fa(p.price) + ' <span>تومان / ' + (p.unit||'') + ' (قیمت روز)</span>';
+
+  function cardHTML(p){
+    const art = p.image
+      ? '<div class="art"><img src="'+p.image+'" alt="'+p.name+'" style="width:100%;height:112px;object-fit:cover;border-radius:14px" onerror="this.style.display=\'none\'"></div>'
+      : '<div class="art"><img src="logo-sheikhalsafi.svg" alt="" style="width:88px;height:88px;opacity:.5"></div>';
+    return '<div class="card in">'+art+
+      '<h3>'+p.name+'</h3><p>'+(p.desc||'')+'</p>'+
+      '<div class="price">'+money(p)+'</div>'+
+      '<button class="buy" data-add="'+p.id+'">افزودن به سفارش</button></div>';
+  }
+
+  function renderProducts(){
+    const grid = document.querySelector('.grid');
+    if(!grid || !PRODUCTS.length) return;
+    grid.innerHTML = PRODUCTS.map(cardHTML).join('');
+    grid.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addToCart(b.dataset.add));
+  }
+
+  function renderBranches(){
+    if(!BRANCHES.length) return;
+    // فوتر
+    const cols = document.querySelectorAll('footer .foot-grid > div');
+    cols.forEach(c=>{
+      const h = c.querySelector('h5');
+      if(h && h.textContent.trim().startsWith('شعبه')){
+        c.innerHTML = '<h5>شعبه‌ها</h5>' + BRANCHES.map(b=>
+          '<a href="#order" title="'+(b.address||'')+'">'+b.name+'</a>').join('');
+      }
+    });
+    // انتخاب شعبه در فرم
+    const sel = $('#oBranch');
+    if(sel) sel.innerHTML = BRANCHES.map(b=>'<option value="'+b.id+'">'+b.name+'</option>').join('');
+    // کارت شعبه‌ها در بخش سفارش
+    const box = $('#branchList');
+    if(box) box.innerHTML = BRANCHES.map(b=>
+      '<div class="branch-card"><b>'+b.name+'</b><p>'+(b.address||'')+
+      (b.hours?' — ساعت کاری: '+b.hours:'')+'</p>'+
+      (b.phone?'<a href="tel:'+b.phone+'">'+b.phone+'</a>':'')+'</div>').join('');
+  }
+
+  /* ---------- سبد ---------- */
+  function count(){ return Object.values(CART).reduce((s,q)=>s+q,0); }
+  function total(){ return Object.entries(CART).reduce((s,[id,q])=>{
+      const p = PRODUCTS.find(x=>x.id===id); return s + (p? p.price*q : 0); },0); }
+
+  function syncFab(){
+    const fab = $('#cartFab'); if(!fab) return;
+    const n = Object.keys(CART).length;
+    fab.style.display = n ? 'inline-flex' : 'none';
+    $('#cartCount').textContent = fa(n);
+  }
+  function addToCart(id){
+    CART[id] = (CART[id]||0) + 1;
+    syncFab(); renderCart(); openCart();
+  }
+  function setQty(id,q){
+    q = Math.round(q*2)/2;                       // گام نیم کیلو
+    if(q < 0.5) delete CART[id]; else CART[id] = Math.min(20,q);
+    syncFab(); renderCart();
+    if(!Object.keys(CART).length) closeCart();
+  }
+  function renderCart(){
+    const box = $('#cartLines'); if(!box) return;
+    box.innerHTML = Object.entries(CART).map(([id,q])=>{
+      const p = PRODUCTS.find(x=>x.id===id); if(!p) return '';
+      return '<div class="cart-line">'+
+        '<img src="'+(p.image||'logo-sheikhalsafi.svg')+'" onerror="this.src=\'logo-sheikhalsafi.svg\'">'+
+        '<div class="nm">'+p.name+'<small>'+fa(p.price)+' تومان / '+(p.unit||'')+'</small></div>'+
+        '<div class="qty"><button type="button" data-q="'+id+'|-">−</button>'+
+        '<span>'+fa(q)+' '+(p.unit||'')+'</span>'+
+        '<button type="button" data-q="'+id+'|+">+</button></div>'+
+        '<button type="button" class="rm" data-rm="'+id+'">×</button></div>';
+    }).join('');
+    box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+      const [id,op] = b.dataset.q.split('|');
+      setQty(id, CART[id] + (op==='+' ? 0.5 : -0.5));
+    });
+    box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>setQty(b.dataset.rm,0));
+    $('#cartTotal').textContent = fa(total());
+  }
+  window.openCart  = ()=>{ if(!Object.keys(CART).length) return; renderCart(); $('#cartModal').classList.add('open'); };
+  window.closeCart = ()=> $('#cartModal').classList.remove('open');
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCart(); });
+  const cm = $('#cartModal');
+  if(cm) cm.addEventListener('click',e=>{ if(e.target===cm) closeCart(); });
+
+  window.submitOrder = async function(e){
+    e.preventDefault();
+    const msg = $('#orderMsg'); msg.className='modal-msg'; msg.textContent='در حال ثبت…';
+    const items = Object.entries(CART).map(([id,qty])=>({id,qty}));
+    try{
+      const r = await fetch((window.SS_API||'')+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ name:$('#oName').value, phone:$('#oPhone').value,
+          branchId:$('#oBranch').value, note:$('#oNote').value, items })});
+      const d = await r.json();
+      if(!r.ok) throw new Error(d.error||'خطا در ثبت سفارش');
+      msg.className='modal-msg ok';
+      msg.textContent='سفارش شما با کد '+d.code+' ثبت شد؛ به‌زودی تماس می‌گیریم.';
+      CART = {}; syncFab(); renderCart();
+      setTimeout(closeCart, 2600);
+    }catch(err){ msg.className='modal-msg'; msg.textContent = err.message; }
+  };
+
+  /* ---------- بارگذاری ---------- */
+  const API_BASE = location.protocol === 'file:' ? 'http://localhost:3000' : '';
+  window.SS_API = API_BASE;
+
+  (async function init(){
+    try{
+      const [pr,br] = await Promise.all([
+        fetch(API_BASE+'/api/products').then(r=>r.json()),
+        fetch(API_BASE+'/api/branches').then(r=>r.json())
+      ]);
+      if(!Array.isArray(pr)) throw 0;
+      PRODUCTS = pr; BRANCHES = br; LIVE = true;
+      renderProducts(); renderBranches(); syncFab();
+    }catch(e){
+      /* حالت آفلاین (باز کردن مستقیم فایل): همان کارت‌های ثابت می‌مانند */
+      document.querySelectorAll('.buy').forEach(b=>{ b.textContent='سفارش تلفنی'; });
+    }
+  })();
+})();
+
+</script>
+</body>
+</html>

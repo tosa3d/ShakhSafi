@@ -1,0 +1,20 @@
+# دیتابیس فایلی و اسرار — هرگز کامیت نشود
+data/
+*.log
+
+# سیستمی
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# نود
+node_modules/
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# ادیتور
+.vscode/
+.idea/
+*.swp
